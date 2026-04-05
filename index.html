@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Cost Accounting Calculator | 会计成本计算器</title>
+    <meta name="description" content="Free cost accounting calculator for fixed and variable costs, break even point analysis, profit margin calculations, and more. Calculate your business costs easily online." />
+    <meta name="keywords" content="free cost accounting calculator, fixed variable cost calculator, break even point calculator online, cost profit margin calculator, accounting cost calculator" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#3B82F6',
+                        accent: '#60A5FA',
+                        neutral: '#F3F4F6',
+                        'neutral-dark': '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .shadow-card {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- EU Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <p class="mb-4 md:mb-0">This website uses cookies to ensure you get the best experience on our website.</p>
+            <div class="flex space-x-4">
+                <button id="accept-cookies" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Accept</button>
+                <button id="decline-cookies" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-calculator text-primary text-2xl"></i>
+                <h1 class="text-2xl font-bold text-gray-800">Cost Accounting Calculator</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="lang-en" class="px-3 py-1 rounded-md bg-primary text-white">English</button>
+                <button id="lang-zh" class="px-3 py-1 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">中文</button>
+                <button id="pro-upgrade" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-md font-medium">
+                    <i class="fas fa-star mr-1"></i> Go Pro
+                </button>
+            </div>
+        </div>
+        <!-- Ad Space - Top -->
+        <div class="bg-gray-100 py-4 border-t border-b border-gray-200">
+            <div class="container mx-auto px-4 text-center">
+                <div class="bg-white h-16 flex items-center justify-center border border-gray-300 rounded">
+                    <p class="text-gray-500">[Google AdSense - Top Banner]</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left Sidebar - Ad Space -->
+            <div class="lg:w-1/4">
+                <div class="sticky top-8">
+                    <div class="bg-white rounded-lg shadow-card p-4 mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Share This Tool</h3>
+                        <div class="flex space-x-3">
+                            <a href="#" class="share-btn" data-platform="twitter" class="bg-blue-400 hover:bg-blue-500 text-white p-2 rounded-full transition-all-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="share-btn" data-platform="facebook" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-all-300">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="share-btn" data-platform="reddit" class="bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full transition-all-300">
+                                <i class="fab fa-reddit"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Ad Space - Sidebar -->
+                    <div class="bg-white rounded-lg shadow-card p-4">
+                        <div class="bg-gray-100 h-64 flex items-center justify-center border border-gray-300 rounded">
+                            <p class="text-gray-500">[Google AdSense - Sidebar]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Calculator -->
+            <div class="lg:w-2/4">
+                <div class="bg-white rounded-lg shadow-card p-6">
+                    <h1 class="text-3xl font-bold mb-6 text-gray-800" data-i18n="main-title">Cost Accounting Calculator</h1>
+                    
+                    <!-- Input Form -->
+                    <form id="calculator-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fixed-costs" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="fixed-costs">Fixed Costs</label>
+                                <input type="number" id="fixed-costs" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" step="0.01" min="0">
+                            </div>
+                            <div>
+                                <label for="variable-costs" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="variable-costs">Variable Costs</label>
+                                <input type="number" id="variable-costs" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" step="0.01" min="0">
+                            </div>
+                            <div>
+                                <label for="units-produced" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="units-produced">Units Produced</label>
+                                <input type="number" id="units-produced" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" step="1" min="1">
+                            </div>
+                            <div>
+                                <label for="unit-price" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="unit-price">Unit Price</label>
+                                <input type="number" id="unit-price" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" step="0.01" min="0">
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Results -->
+                    <div class="mt-8">
+                        <h2 class="text-xl font-semibold mb-4 text-gray-800" data-i18n="results">Results</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="total-cost">Total Cost</p>
+                                <p id="total-cost" class="text-2xl font-bold text-primary">$0.00</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="unit-cost">Unit Cost</p>
+                                <p id="unit-cost" class="text-2xl font-bold text-primary">$0.00</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="gross-margin">Gross Margin</p>
+                                <p id="gross-margin" class="text-2xl font-bold text-primary">0%</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="break-even-point">Break-Even Point</p>
+                                <p id="break-even-point" class="text-2xl font-bold text-primary">0</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="profit-margin">Profit Margin</p>
+                                <p id="profit-margin" class="text-2xl font-bold text-primary">0%</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-600" data-i18n="marginal-cost">Marginal Cost</p>
+                                <p id="marginal-cost" class="text-2xl font-bold text-primary">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pro Features Section -->
+                <div class="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg shadow-card p-6 border border-blue-100">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold mb-2 text-gray-800" data-i18n="pro-features">Pro Features</h2>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> <span data-i18n="pro-feature-1">Advanced cost breakdown analysis</span></li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> <span data-i18n="pro-feature-2">Export to Excel and PDF</span></li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> <span data-i18n="pro-feature-3">Historical data tracking</span></li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> <span data-i18n="pro-feature-4">Multiple currency support</span></li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> <span data-i18n="pro-feature-5">No ads</span></li>
+                            </ul>
+                        </div>
+                        <button class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-md font-medium transition-all-300">
+                            <i class="fas fa-star mr-2"></i> <span data-i18n="upgrade-now">Upgrade Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Ad Space -->
+            <div class="lg:w-1/4">
+                <div class="sticky top-8">
+                    <!-- Ad Space - Sidebar -->
+                    <div class="bg-white rounded-lg shadow-card p-4 mb-6">
+                        <div class="bg-gray-100 h-64 flex items-center justify-center border border-gray-300 rounded">
+                            <p class="text-gray-500">[Google AdSense - Sidebar]</p>
+                        </div>
+                    </div>
+                    <!-- Tool Matrix -->
+                    <div class="bg-white rounded-lg shadow-card p-4">
+                        <h3 class="text-lg font-semibold mb-4" data-i18n="more-tools">More Financial Tools</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-primary hover:underline flex items-center"><i class="fas fa-chart-line mr-2"></i> <span data-i18n="tool-1">Financial Calculator</span></a></li>
+                            <li><a href="#" class="text-primary hover:underline flex items-center"><i class="fas fa-percentage mr-2"></i> <span data-i18n="tool-2">ROI Calculator</span></a></li>
+                            <li><a href="#" class="text-primary hover:underline flex items-center"><i class="fas fa-money-bill-wave mr-2"></i> <span data-i18n="tool-3">Loan Calculator</span></a></li>
+                            <li><a href="#" class="text-primary hover:underline flex items-center"><i class="fas fa-piggy-bank mr-2"></i> <span data-i18n="tool-4">Savings Calculator</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <!-- Ad Space - Bottom -->
+        <div class="bg-gray-700 py-4 border-t border-b border-gray-600 mb-8">
+            <div class="container mx-auto px-4 text-center">
+                <div class="bg-gray-600 h-16 flex items-center justify-center border border-gray-500 rounded">
+                    <p class="text-gray-300">[Google AdSense - Bottom Banner]</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">About</h3>
+                    <p class="text-gray-400">Free online cost accounting calculator for businesses of all sizes. Calculate your costs, margins, and break-even points easily.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Tools</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Cost Calculator</a></li>
+                        <li><a href="#" class="hover:text-white">Financial Calculator</a></li>
+                        <li><a href="#" class="hover:text-white">ROI Calculator</a></li>
+                        <li><a href="#" class="hover:text-white">Loan Calculator</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Guides</a></li>
+                        <li><a href="#" class="hover:text-white">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Cookie Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Cost Accounting Calculator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pro Upgrade Modal -->
+    <div id="pro-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Upgrade to Pro</h2>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <p class="mb-6 text-gray-600">Unlock all premium features and take your cost accounting to the next level.</p>
+            <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="font-semibold">Pro Plan</p>
+                    <p class="text-2xl font-bold text-primary">$9.99/month</p>
+                </div>
+                <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-md font-medium">
+                    <i class="fas fa-lock mr-2"></i> Upgrade Now
+                </button>
+                <p class="text-sm text-gray-500 text-center">No credit card required for free trial</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                'main-title': 'Cost Accounting Calculator',
+                'fixed-costs': 'Fixed Costs',
+                'variable-costs': 'Variable Costs',
+                'units-produced': 'Units Produced',
+                'unit-price': 'Unit Price',
+                'results': 'Results',
+                'total-cost': 'Total Cost',
+                'unit-cost': 'Unit Cost',
+                'gross-margin': 'Gross Margin',
+                'break-even-point': 'Break-Even Point',
+                'profit-margin': 'Profit Margin',
+                'marginal-cost': 'Marginal Cost',
+                'pro-features': 'Pro Features',
+                'pro-feature-1': 'Advanced cost breakdown analysis',
+                'pro-feature-2': 'Export to Excel and PDF',
+                'pro-feature-3': 'Historical data tracking',
+                'pro-feature-4': 'Multiple currency support',
+                'pro-feature-5': 'No ads',
+                'upgrade-now': 'Upgrade Now',
+                'more-tools': 'More Financial Tools',
+                'tool-1': 'Financial Calculator',
+                'tool-2': 'ROI Calculator',
+                'tool-3': 'Loan Calculator',
+                'tool-4': 'Savings Calculator'
+            },
+            zh: {
+                'main-title': '会计成本计算器',
+                'fixed-costs': '固定成本',
+                'variable-costs': '变动成本',
+                'units-produced': '生产数量',
+                'unit-price': '单位价格',
+                'results': '计算结果',
+                'total-cost': '总成本',
+                'unit-cost': '单位成本',
+                'gross-margin': '毛利率',
+                'break-even-point': '盈亏平衡点',
+                'profit-margin': '成本利润率',
+                'marginal-cost': '边际成本',
+                'pro-features': '专业版功能',
+                'pro-feature-1': '高级成本分析',
+                'pro-feature-2': '导出Excel和PDF',
+                'pro-feature-3': '历史数据追踪',
+                'pro-feature-4': '多货币支持',
+                'pro-feature-5': '无广告',
+                'upgrade-now': '立即升级',
+                'more-tools': '更多财务工具',
+                'tool-1': '财务计算器',
+                'tool-2': '投资回报率计算器',
+                'tool-3': '贷款计算器',
+                'tool-4': '储蓄计算器'
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Update language
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+            localStorage.setItem('language', lang);
+        }
+
+        // Load saved language
+        const savedLang = localStorage.getItem('language') || 'en';
+        updateLanguage(savedLang);
+
+        // Language buttons
+        document.getElementById('lang-en').addEventListener('click', () => {
+            updateLanguage('en');
+            document.getElementById('lang-en').className = 'px-3 py-1 rounded-md bg-primary text-white';
+            document.getElementById('lang-zh').className = 'px-3 py-1 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300';
+        });
+
+        document.getElementById('lang-zh').addEventListener('click', () => {
+            updateLanguage('zh');
+            document.getElementById('lang-zh').className = 'px-3 py-1 rounded-md bg-primary text-white';
+            document.getElementById('lang-en').className = 'px-3 py-1 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300';
+        });
+
+        // Load saved form data
+        function loadSavedData() {
+            const savedData = localStorage.getItem('calculatorData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                document.getElementById('fixed-costs').value = data.fixedCosts || '';
+                document.getElementById('variable-costs').value = data.variableCosts || '';
+                document.getElementById('units-produced').value = data.unitsProduced || '';
+                document.getElementById('unit-price').value = data.unitPrice || '';
+            }
+        }
+
+        // Save form data
+        function saveFormData() {
+            const data = {
+                fixedCosts: document.getElementById('fixed-costs').value,
+                variableCosts: document.getElementById('variable-costs').value,
+                unitsProduced: document.getElementById('units-produced').value,
+                unitPrice: document.getElementById('unit-price').value
+            };
+            localStorage.setItem('calculatorData', JSON.stringify(data));
+        }
+
+        // Calculate results
+        function calculate() {
+            const fixedCosts = parseFloat(document.getElementById('fixed-costs').value) || 0;
+            const variableCosts = parseFloat(document.getElementById('variable-costs').value) || 0;
+            const unitsProduced = parseInt(document.getElementById('units-produced').value) || 0;
+            const unitPrice = parseFloat(document.getElementById('unit-price').value) || 0;
+
+            // Calculate results
+            const totalCost = fixedCosts + variableCosts;
+            const unitCost = unitsProduced > 0 ? totalCost / unitsProduced : 0;
+            const grossMargin = unitPrice > 0 ? ((unitPrice - unitCost) / unitPrice * 100) : 0;
+            const breakEvenPoint = unitPrice > unitCost ? Math.ceil(fixedCosts / (unitPrice - unitCost)) : 0;
+            const profitMargin = totalCost > 0 ? ((unitPrice * unitsProduced - totalCost) / totalCost * 100) : 0;
+            const marginalCost = unitsProduced > 0 ? variableCosts / unitsProduced : 0;
+
+            // Update results
+            document.getElementById('total-cost').textContent = '$' + totalCost.toFixed(2);
+            document.getElementById('unit-cost').textContent = '$' + unitCost.toFixed(2);
+            document.getElementById('gross-margin').textContent = grossMargin.toFixed(2) + '%';
+            document.getElementById('break-even-point').textContent = breakEvenPoint;
+            document.getElementById('profit-margin').textContent = profitMargin.toFixed(2) + '%';
+            document.getElementById('marginal-cost').textContent = '$' + marginalCost.toFixed(2);
+
+            // Save data
+            saveFormData();
+        }
+
+        // Event listeners for form inputs
+        document.getElementById('fixed-costs').addEventListener('input', calculate);
+        document.getElementById('variable-costs').addEventListener('input', calculate);
+        document.getElementById('units-produced').addEventListener('input', calculate);
+        document.getElementById('unit-price').addEventListener('input', calculate);
+
+        // Pro upgrade modal
+        const proModal = document.getElementById('pro-modal');
+        document.getElementById('pro-upgrade').addEventListener('click', () => {
+            proModal.classList.remove('hidden');
+        });
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            proModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        proModal.addEventListener('click', (e) => {
+            if (e.target === proModal) {
+                proModal.classList.add('hidden');
+            }
+        });
+
+        // Cookie consent
+        function checkCookieConsent() {
+            const consent = localStorage.getItem('cookieConsent');
+            if (consent) {
+                document.getElementById('cookie-consent').style.display = 'none';
+            }
+        }
+
+        document.getElementById('accept-cookies').addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'accepted');
+            document.getElementById('cookie-consent').style.display = 'none';
+        });
+
+        document.getElementById('decline-cookies').addEventListener('click', () => {
+            localStorage.setItem('cookieConsent', 'declined');
+            document.getElementById('cookie-consent').style.display = 'none';
+        });
+
+        // Share buttons
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const platform = btn.getAttribute('data-platform');
+                const url = window.location.href;
+                let shareUrl = '';
+
+                switch(platform) {
+                    case 'twitter':
+                        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=Check%20out%20this%20free%20cost%20accounting%20calculator!`;
+                        break;
+                    case 'facebook':
+                        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                        break;
+                    case 'reddit':
+                        shareUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=Free%20Cost%20Accounting%20Calculator`;
+                        break;
+                }
+
+                if (shareUrl) {
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            calculate();
+            checkCookieConsent();
+        });
+    </script>
+</body>
+</html>
